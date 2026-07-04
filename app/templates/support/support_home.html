@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Support - BagShop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .support-card { border-radius:16px; padding:24px; text-align:center;
+                    border:0.5px solid #e9ecef; transition:0.3s; cursor:pointer; }
+    .support-card:hover { transform:translateY(-5px); box-shadow:0 8px 25px rgba(0,0,0,0.1); }
+    .icon { font-size:48px; margin-bottom:16px; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-dark bg-dark px-4">
+    <a class="navbar-brand" href="/">👜 BagShop</a>
+    <div>
+      <a href="/products" class="btn btn-outline-light btn-sm me-2">Shop</a>
+      {% if current_user.is_authenticated %}
+        <a href="/cart"   class="btn btn-outline-light btn-sm me-2">🛒 Cart</a>
+        <a href="/logout" class="btn btn-outline-light btn-sm">Logout</a>
+      {% else %}
+        <a href="/login"  class="btn btn-outline-light btn-sm">Login</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div style="background:#1a1a1a;color:white;padding:50px 0;text-align:center;">
+    <h1>How can we help you? 🎧</h1>
+    <p class="lead mt-2">We're here for you 24/7</p>
+  </div>
+
+  <div class="container my-5">
+
+    <!-- Support options -->
+    <div class="row g-4 mb-5">
+
+      <div class="col-md-3">
+        <a href="/support/ticket" class="text-decoration-none">
+          <div class="support-card">
+            <div class="icon">🎫</div>
+            <h5>Raise a Ticket</h5>
+            <p class="text-muted small">Get help from our team. Reply within 24 hours.</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-3">
+        <a href="/support/my-tickets" class="text-decoration-none">
+          <div class="support-card">
+            <div class="icon">📋</div>
+            <h5>My Tickets</h5>
+            <p class="text-muted small">Track your existing support requests.</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-3">
+        <a href="/faq" class="text-decoration-none">
+          <div class="support-card">
+            <div class="icon">❓</div>
+            <h5>FAQ</h5>
+            <p class="text-muted small">Quick answers to common questions.</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-3">
+        <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="text-decoration-none">
+          <div class="support-card">
+            <div class="icon">💬</div>
+            <h5>WhatsApp Us</h5>
+            <p class="text-muted small">Chat directly on WhatsApp. Fastest response!</p>
+          </div>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Quick help topics -->
+    <h4 class="mb-3">Quick Help Topics</h4>
+    <div class="row g-3">
+      {% for topic in [
+        ('📦', 'Track my order', '/orders'),
+        ('↩️', 'Return & Refund', '/faq#returns'),
+        ('💳', 'Payment issue', '/support/ticket'),
+        ('🚚', 'Delivery delay', '/support/ticket'),
+        ('👜', 'Wrong item received', '/support/ticket'),
+        ('❌', 'Cancel my order', '/support/ticket')
+      ] %}
+      <div class="col-md-4">
+        <a href="{{ topic[2] }}" class="text-decoration-none">
+          <div class="d-flex gap-3 align-items-center p-3 border rounded"
+               style="transition:0.2s;" onmouseover="this.style.background='#f8f9fa'"
+               onmouseout="this.style.background='white'">
+            <span style="font-size:24px;">{{ topic[0] }}</span>
+            <span class="text-dark">{{ topic[1] }}</span>
+            <span class="ms-auto text-muted">→</span>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+
+</body>
+</html>

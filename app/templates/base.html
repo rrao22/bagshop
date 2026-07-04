@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}BagShop{% endblock %}</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <!-- AOS Animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+    h1,h2,h3,h4,h5 { font-family: 'Playfair Display', serif; }
+    body { background:#fafafa; color:#1a1a1a; animation:fadeIn 0.4s ease; }
+
+    @keyframes fadeIn {
+      from { opacity:0; transform:translateY(8px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* Navbar */
+    .navbar { background:#1a1a1a !important; padding:14px 24px; }
+    .navbar-brand { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; }
+    .navbar .btn  { border-radius:20px; font-size:13px; padding:5px 14px; transition:0.2s; }
+    .navbar .btn:hover { transform:translateY(-1px); }
+
+    /* Buttons */
+    .btn-dark {
+      background:#1a1a1a; border:none; border-radius:8px;
+      padding:10px 24px; font-weight:500; transition:all 0.3s;
+    }
+    .btn-dark:hover {
+      background:#333; transform:translateY(-2px);
+      box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Cards */
+    .card {
+      border:none !important; border-radius:16px !important;
+      box-shadow:0 2px 15px rgba(0,0,0,0.06); transition:all 0.3s;
+    }
+    .card:hover {
+      transform:translateY(-5px);
+      box-shadow:0 12px 30px rgba(0,0,0,0.12) !important;
+    }
+
+    /* Hero */
+    .hero-section {
+      background:linear-gradient(135deg,#1a1a1a 0%,#2d2d2d 50%,#1a1a1a 100%);
+      color:white; padding:100px 0; text-align:center;
+    }
+    .hero-section h1 { font-size:48px; font-weight:700; }
+
+    /* Section titles */
+    .section-title {
+      font-family:'Playfair Display',serif;
+      font-size:32px; font-weight:700;
+      text-align:center; margin-bottom:8px;
+    }
+    .section-subtitle {
+      text-align:center; color:#888; margin-bottom:40px;
+    }
+
+    /* Price */
+    .price-tag { font-size:18px; font-weight:700; color:#1a1a1a; }
+
+    /* Category badge */
+    .category-badge {
+      background:rgba(0,0,0,0.7); color:white;
+      padding:4px 12px; border-radius:20px; font-size:11px;
+    }
+
+    /* Product card image */
+    .product-card .card-img-box {
+      height:260px; overflow:hidden;
+      border-radius:16px 16px 0 0;
+      background:#f5f5f5; position:relative;
+    }
+    .product-card .card-img-box img {
+      width:100%; height:100%; object-fit:cover; transition:0.4s;
+    }
+    .product-card:hover .card-img-box img {
+      transform:scale(1.05);
+    }
+
+    /* Footer */
+    footer { background:#1a1a1a; color:white; padding:40px 0 20px; }
+    footer a { color:#aaa; text-decoration:none; transition:0.2s; }
+    footer a:hover { color:white; }
+
+    /* Alerts */
+    .alert { border-radius:12px; border:none; font-size:14px; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar       { width:6px; }
+    ::-webkit-scrollbar-track { background:#f1f1f1; }
+    ::-webkit-scrollbar-thumb { background:#1a1a1a; border-radius:3px; }
+
+    html { scroll-behavior:smooth; }
+  </style>
+
+  {% block styles %}{% endblock %}
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-dark px-4">
+  <a class="navbar-brand" href="/">👜 BagShop</a>
+  <div class="d-flex gap-2 flex-wrap">
+    <a href="/products" class="btn btn-outline-light btn-sm">Shop</a>
+    {% if current_user.is_authenticated %}
+      <a href="/cart"    class="btn btn-outline-light btn-sm">
+        <i class="fas fa-shopping-cart me-1"></i>Cart
+      </a>
+      <a href="/orders"  class="btn btn-outline-light btn-sm">
+        <i class="fas fa-box me-1"></i>Orders
+      </a>
+      <a href="/support" class="btn btn-outline-light btn-sm">
+        <i class="fas fa-headset me-1"></i>Support
+      </a>
+      <a href="/logout"  class="btn btn-outline-light btn-sm">Logout</a>
+    {% else %}
+      <a href="/login"    class="btn btn-outline-light btn-sm">Login</a>
+      <a href="/register" class="btn btn-light btn-sm">Register</a>
+    {% endif %}
+  </div>
+</nav>
+
+<!-- ===== FLASH MESSAGES ===== -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="container mt-3">
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}
+
+<!-- ===== PAGE CONTENT ===== -->
+{% block content %}{% endblock %}
+
+<!-- ===== FLOATING CHATBOT ===== -->
+<div id="chatbot-bubble"
+     onclick="toggleChat()"
+     style="position:fixed;bottom:24px;right:24px;
+            width:56px;height:56px;border-radius:50%;
+            background:#1a1a1a;color:white;font-size:24px;
+            display:flex;align-items:center;justify-content:center;
+            cursor:pointer;z-index:9999;
+            box-shadow:0 4px 20px rgba(0,0,0,0.3);">
+  💬
+</div>
+
+<!-- Chat window -->
+<div id="chat-window"
+     style="display:none;position:fixed;bottom:90px;right:24px;
+            width:320px;height:420px;background:white;
+            border-radius:16px;z-index:9999;overflow:hidden;
+            flex-direction:column;
+            box-shadow:0 8px 40px rgba(0,0,0,0.2);">
+
+  <!-- Header -->
+  <div style="background:#1a1a1a;color:white;padding:14px 16px;
+              display:flex;align-items:center;
+              justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:36px;height:36px;border-radius:50%;
+                  background:#333;display:flex;align-items:center;
+                  justify-content:center;font-size:18px;">👜</div>
+      <div>
+        <div style="font-size:14px;font-weight:600;">BagShop Support</div>
+        <div style="font-size:11px;color:#aaa;">
+          <span style="color:#4ade80;">●</span> Online
+        </div>
+      </div>
+    </div>
+    <button onclick="toggleChat()"
+            style="background:none;border:none;color:white;
+                   font-size:20px;cursor:pointer;">✕</button>
+  </div>
+
+  <!-- Messages -->
+  <div id="chat-messages"
+       style="overflow-y:auto;padding:14px;
+              display:flex;flex-direction:column;
+              gap:10px;height:295px;">
+    <div style="background:#f1f1f1;border-radius:12px 12px 12px 0;
+                padding:10px 14px;font-size:13px;
+                max-width:85%;line-height:1.5;">
+      👋 Hi! I'm BagShop's support bot.<br>How can I help you?
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      <button onclick="sendQuick('Track my order')"  class="qbtn">📦 Track Order</button>
+      <button onclick="sendQuick('Return policy')"   class="qbtn">↩️ Returns</button>
+      <button onclick="sendQuick('Delivery time')"   class="qbtn">🚚 Delivery</button>
+      <button onclick="sendQuick('Payment options')" class="qbtn">💳 Payment</button>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div style="padding:10px;border-top:1px solid #eee;
+              display:flex;gap:8px;">
+    <input type="text" id="chat-input"
+           placeholder="Type a message..."
+           style="flex:1;border:1px solid #e9ecef;
+                  border-radius:20px;padding:8px 14px;
+                  font-size:13px;outline:none;"
+           onkeypress="if(event.key==='Enter') sendMessage()">
+    <button onclick="sendMessage()"
+            style="background:#1a1a1a;color:white;border:none;
+                   border-radius:50%;width:36px;height:36px;
+                   font-size:16px;cursor:pointer;">→</button>
+  </div>
+</div>
+
+<style>
+  .qbtn {
+    background:white;border:1px solid #e9ecef;
+    border-radius:20px;padding:4px 10px;
+    font-size:11px;cursor:pointer;color:#1a1a1a;
+    transition:0.2s;
+  }
+  .qbtn:hover { background:#1a1a1a;color:white; }
+</style>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Init AOS animations
+  AOS.init({ duration:600, once:true, offset:80 });
+
+  // Chatbot toggle
+  function toggleChat() {
+    const w = document.getElementById('chat-window');
+    const b = document.getElementById('chatbot-bubble');
+    if(w.style.display === 'none' || w.style.display === '') {
+      w.style.display = 'flex';
+      b.innerHTML     = '✕';
+    } else {
+      w.style.display = 'none';
+      b.innerHTML     = '💬';
+    }
+  }
+
+  // Quick reply buttons
+  function sendQuick(text) {
+    document.getElementById('chat-input').value = text;
+    sendMessage();
+  }
+
+  // Send message to chatbot
+  async function sendMessage() {
+    const input = document.getElementById('chat-input');
+    const msg   = input.value.trim();
+    if (!msg) return;
+
+    const msgs  = document.getElementById('chat-messages');
+
+    // User message
+    msgs.innerHTML += `
+      <div style="background:#1a1a1a;color:white;
+                  border-radius:12px 12px 0 12px;
+                  padding:10px 14px;font-size:13px;
+                  max-width:85%;align-self:flex-end;
+                  margin-left:auto;">
+        ${msg}
+      </div>`;
+    input.value = '';
+    msgs.scrollTop = msgs.scrollHeight;
+
+    // Typing indicator
+    const tid = 'typing' + Date.now();
+    msgs.innerHTML += `
+      <div id="${tid}"
+           style="background:#f1f1f1;border-radius:12px;
+                  padding:10px 14px;font-size:13px;
+                  width:60px;color:#888;">
+        ● ● ●
+      </div>`;
+    msgs.scrollTop = msgs.scrollHeight;
+
+    // Get bot reply
+    try {
+      const res  = await fetch('/chatbot', {
+        method  : 'POST',
+        headers : {'Content-Type':'application/json'},
+        body    : JSON.stringify({message: msg})
+      });
+      const data = await res.json();
+      document.getElementById(tid)?.remove();
+      msgs.innerHTML += `
+        <div style="background:#f1f1f1;
+                    border-radius:12px 12px 12px 0;
+                    padding:10px 14px;font-size:13px;
+                    max-width:85%;line-height:1.5;">
+          ${data.reply}
+        </div>`;
+    } catch(e) {
+      document.getElementById(tid)?.remove();
+      msgs.innerHTML += `
+        <div style="background:#f1f1f1;
+                    border-radius:12px 12px 12px 0;
+                    padding:10px 14px;font-size:13px;">
+          Sorry, something went wrong. Please try again!
+        </div>`;
+    }
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+</script>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

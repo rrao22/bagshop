@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+{% block title %}Edit {{ product.name }} - Admin{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card p-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h4 class="mb-0">✏️ Edit — {{ product.name }}</h4>
+          <a href="/admin" class="btn btn-outline-dark btn-sm">
+            ← Dashboard
+          </a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endwith %}
+
+        <form method="POST" enctype="multipart/form-data">
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">Bag Name</label>
+              <input type="text" name="name"
+                     class="form-control"
+                     value="{{ product.name }}" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">Category</label>
+              <select name="category" class="form-select">
+                <option value="tote"
+                  {% if product.category=='tote' %}selected{% endif %}>
+                  👜 Tote
+                </option>
+                <option value="handbag"
+                  {% if product.category=='handbag' %}selected{% endif %}>
+                  👛 Handbag
+                </option>
+                <option value="backpack"
+                  {% if product.category=='backpack' %}selected{% endif %}>
+                  🎒 Backpack
+                </option>
+                <option value="sling"
+                  {% if product.category=='sling' %}selected{% endif %}>
+                  👝 Sling
+                </option>
+                <option value="clutch"
+                  {% if product.category=='clutch' %}selected{% endif %}>
+                  💼 Clutch
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">Description</label>
+            <textarea name="description" class="form-control" rows="3">
+{{ product.description }}</textarea>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">Price (₹)</label>
+              <input type="number" name="price"
+                     class="form-control"
+                     value="{{ product.price }}" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">Stock</label>
+              <input type="number" name="stock"
+                     class="form-control"
+                     value="{{ product.stock }}" required>
+            </div>
+          </div>
+
+          <hr class="my-3">
+          <h5 class="mb-3">📸 Current Photos</h5>
+
+          <!-- Current cover photo -->
+          <div class="mb-3">
+            <label class="text-muted small">Current Cover Photo</label>
+            <div class="d-flex align-items-center gap-3 mt-1">
+              <img src="{{ url_for('static', filename='images/' + product.image) }}"
+                   style="height:80px;width:80px;object-fit:cover;
+                          border-radius:8px;">
+              <div>
+                <p class="mb-1 small fw-bold">{{ product.image }}</p>
+                <label class="form-label small text-muted mb-1">
+                  Upload new cover photo:
+                </label>
+                <input type="file" name="image"
+                       class="form-control form-control-sm"
+                       accept="image/*">
+              </div>
+            </div>
+          </div>
+
+          <!-- Current GIF -->
+          {% if product.gif %}
+          <div class="mb-3">
+            <label class="text-muted small">Current 360° GIF</label>
+            <div class="d-flex align-items-center gap-3 mt-1">
+              <img src="{{ url_for('static', filename='images/' + product.gif) }}"
+                   style="height:80px;width:80px;object-fit:cover;
+                          border-radius:8px;">
+              <div>
+                <p class="mb-1 small fw-bold">{{ product.gif }}</p>
+                <label class="form-label small text-muted mb-1">
+                  Upload new GIF:
+                </label>
+                <input type="file" name="gif"
+                       class="form-control form-control-sm"
+                       accept=".gif">
+              </div>
+            </div>
+          </div>
+          {% else %}
+          <div class="mb-3">
+            <label class="form-label fw-bold">
+              🔄 Add 360° GIF
+            </label>
+            <input type="file" name="gif"
+                   class="form-control"
+                   accept=".gif">
+          </div>
+          {% endif %}
+
+          <!-- Current angle photos -->
+          {% if product.images %}
+          <div class="mb-3">
+            <label class="text-muted small d-block mb-2">
+              Current Angle Photos
+              (click 🗑️ to delete)
+            </label>
+            <div class="d-flex gap-2 flex-wrap">
+              {% for img in product.images %}
+              <div style="text-align:center;">
+                <img src="{{ url_for('static', filename='images/' + img.image) }}"
+                     style="width:70px;height:70px;object-fit:cover;
+                            border-radius:8px;">
+                <p style="font-size:10px;color:#888;margin:2px 0;">
+                  {{ img.angle }}
+                </p>
+                <form action="/admin/delete-image/{{ img.id }}"
+                      method="POST"
+                      onsubmit="return confirm('Delete this photo?')">
+                  <button type="submit"
+                          class="btn btn-outline-danger"
+                          style="padding:1px 8px;font-size:11px;">
+                    🗑️
+                  </button>
+                </form>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Add more angle photos -->
+          <div class="p-3 bg-light rounded mb-4">
+            <label class="form-label fw-bold">
+              📷 Add More Angle Photos
+            </label>
+            <div class="row g-2">
+              <div class="col-md-6">
+                <input type="file" name="angle_images"
+                       class="form-control form-control-sm"
+                       accept="image/*"
+                       placeholder="Front view">
+              </div>
+              <div class="col-md-6">
+                <input type="file" name="angle_images"
+                       class="form-control form-control-sm"
+                       accept="image/*"
+                       placeholder="Back view">
+              </div>
+              <div class="col-md-6">
+                <input type="file" name="angle_images"
+                       class="form-control form-control-sm"
+                       accept="image/*">
+              </div>
+              <div class="col-md-6">
+                <input type="file" name="angle_images"
+                       class="form-control form-control-sm"
+                       accept="image/*">
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-dark w-100 btn-lg">
+            💾 Save Changes
+          </button>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

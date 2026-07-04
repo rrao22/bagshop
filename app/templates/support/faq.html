@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FAQ - BagShop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar navbar-dark bg-dark px-4">
+    <a class="navbar-brand" href="/">👜 BagShop</a>
+    <a href="/support" class="btn btn-outline-light btn-sm">← Support</a>
+  </nav>
+
+  <div style="background:#1a1a1a;color:white;padding:40px 0;text-align:center;">
+    <h2>Frequently Asked Questions ❓</h2>
+    <p class="text-muted">Quick answers to common questions</p>
+  </div>
+
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+
+        {% for section, questions in [
+          ('📦 Orders & Delivery', [
+            ('How long does delivery take?', 'We deliver within 3-5 business days across India. Metro cities usually receive orders in 2-3 days.'),
+            ('Can I track my order?', 'Yes! Go to My Orders page after logging in. You can see real-time status — Pending, Confirmed, Shipped, Delivered.'),
+            ('Can I change my delivery address?', 'You can change the address before the order is shipped. Raise a support ticket immediately if needed.'),
+            ('Do you deliver outside India?', 'Currently we deliver only within India. International shipping coming soon!')
+          ]),
+          ('💳 Payment', [
+            ('What payment methods do you accept?', 'We accept Cash on Delivery, Credit/Debit Cards, UPI, Net Banking via Razorpay.'),
+            ('Is online payment safe?', 'Yes! We use Razorpay which is 100% secure and PCI-DSS compliant.'),
+            ('When will I get my refund?', 'Refunds are processed within 5-7 business days to your original payment method.'),
+            ('My payment failed but money was deducted.', 'Don\'t worry! If payment failed, money will be auto-refunded within 3-5 business days. Raise a ticket if it takes longer.')
+          ]),
+          ('↩️ Returns & Refunds', [
+            ('What is your return policy?', 'We accept returns within 7 days of delivery. Product must be unused and in original packaging.'),
+            ('How do I return a product?', 'Raise a support ticket with your order number and reason for return. Our team will arrange pickup.'),
+            ('Is return shipping free?', 'Yes! Return pickup is completely free for defective or wrong items.'),
+          ]),
+          ('👜 Products', [
+            ('Are your bags genuine leather?', 'Product descriptions mention the material clearly. We have both genuine leather and vegan leather options.'),
+            ('Do bags come with warranty?', 'Yes! All bags come with a 6-month warranty against manufacturing defects.'),
+            ('Can I see the bag in person?', 'Currently we are online only. We have detailed photos and 360° views to help you decide!')
+          ])
+        ] %}
+
+        <h5 class="mt-4 mb-3">{{ section }}</h5>
+        <div class="accordion mb-3" id="faq{{ loop.index }}">
+          {% for q, a in questions %}
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#q{{ loop.index }}{{ loop.index0 }}">
+                {{ q }}
+              </button>
+            </h2>
+            <div id="q{{ loop.index }}{{ loop.index0 }}"
+                 class="accordion-collapse collapse">
+              <div class="accordion-body text-muted">
+                {{ a }}
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endfor %}
+
+        <!-- Still need help -->
+        <div class="card mt-4 text-center p-4">
+          <h5>Still need help?</h5>
+          <p class="text-muted">Our team is happy to assist you!</p>
+          <div class="d-flex gap-3 justify-content-center">
+            <a href="/support/ticket" class="btn btn-dark">🎫 Raise Ticket</a>
+            <a href="https://wa.me/91XXXXXXXXXX"
+               target="_blank" class="btn btn-success">
+              💬 WhatsApp Us
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
